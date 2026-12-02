@@ -1,4 +1,4 @@
-import express from "express"
+/*import express from "express"
 
 const app = express()
 
@@ -49,3 +49,5 @@ app.delete("/remove", (req, res) => {
 app.listen(4500, () => {
     console.log("----------server is running on port 5500----------")
 })
+    
+*/
