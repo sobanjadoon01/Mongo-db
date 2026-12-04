@@ -1,17 +1,22 @@
 import express from "express";
-import mongoose from "mongoose";
 import dotenv from "dotenv";
-import userschema from "./model/userschema.js";
+import mongoose from "mongoose";
+
+
 dotenv.config();
 
 const app = express();
 const port = process.env.PORT || 5500;
-const connectDB = async () => {
-  await mongoose.connect(
-    process.env.MONGO_URI || "mongodb://127.0.0.1:27017/test"
-  );
-  console.log("MongoDB connected");
-};
+
+ const connectDB = async () => {
+  try {
+   await mongoose.connect(process.env.MONGO_URL);
+   console.log("----------dartabase is connected----------")
+  } catch (error) {
+    console.log(error);
+    
+  }
+ };
 
 app.use(express.json());
 
@@ -42,26 +47,28 @@ app.post("/user", async (req, res) => {
       age: 20,
     };
 
-    const user = new userschema(userData);
-    if (user) {
-      await user.save();
-    }
+     //const user = new userschema(userData);
+      //if (user) {
+      //await user.save();
+      //}
 
     res.status(200).json({
       status: true,
       message: "----------user created successfully----------",
+      data: req.body,
     });
   } catch (error) {
     res.status(400).json({
       status: false,
-      message: "error in creating user",
+      message: "----------error in creating user----------",
       error: error.message,
     });
   }
 });
 
-connectDB().then(() => {
-  app.listen(port, () => {
-    console.log(`Server is running on port ${port}`);
-  });
+// connectDB().then(() => {
+app.listen(port, () => {
+  console.log(`Server is running on port ${port}`);
+  connectDB()
 });
+// });
